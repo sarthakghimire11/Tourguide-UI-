@@ -1,0 +1,28 @@
+# Render Blueprint (optional): New → Blueprint → select the repo. Secrets (sync: false) are entered in the dashboard.
+services:
+  - type: web
+    name: tourguide-api
+    runtime: node
+    plan: free
+    rootDir: .                      # set to the backend folder if the repo is a monorepo
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health        # liveness only; /health/ready also checks MongoDB
+    autoDeploy: false               # never deploy automatically
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: TRUST_PROXY_HOPS, value: "2" }
+      - { key: ESEWA_MODE, value: sandbox }
+      - { key: EMAIL_PROVIDER, value: brevo }
+      - { key: COOKIE_SAMESITE, value: strict }
+      - { key: MONGO_URI, sync: false }
+      - { key: CLIENT_URL, sync: false }
+      - { key: BACKEND_URL, sync: false }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: JWT_REFRESH_SECRET, generateValue: true }
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
+      - { key: BREVO_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
